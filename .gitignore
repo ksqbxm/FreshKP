@@ -1,0 +1,29 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Notebook cache
+.ipynb_checkpoints/
+
+# Training data and temporary outputs
+dataset/
+outputs/
+checkpoints/
+logs/
+*.log
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local tool configuration
+CLAUDE.md
+.claude/

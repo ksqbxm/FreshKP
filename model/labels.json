@@ -1,0 +1,17 @@
+{
+  "foods": [
+    "banana",
+    "bittermelon",
+    "cucumber",
+    "eggplant",
+    "orange",
+    "papaya",
+    "pineapple",
+    "tomato"
+  ],
+  "freshness": [
+    "fresh",
+    "semi",
+    "rotten"
+  ]
+}
