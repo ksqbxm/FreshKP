@@ -1,0 +1,20 @@
+[
+  {"name":"banana","display_name":"Banana","category":"fruit","fridge_days":3,"room_days":2,"recognizable":true,"default_storage":"room"},
+  {"name":"bittermelon","display_name":"Bitter Melon","category":"vegetable","fridge_days":4,"room_days":3,"recognizable":true,"default_storage":"fridge"},
+  {"name":"cucumber","display_name":"Cucumber","category":"vegetable","fridge_days":5,"room_days":1,"recognizable":true,"default_storage":"fridge"},
+  {"name":"eggplant","display_name":"Eggplant","category":"vegetable","fridge_days":6,"room_days":1,"recognizable":true,"default_storage":"fridge"},
+  {"name":"orange","display_name":"Orange","category":"fruit","fridge_days":16,"room_days":10,"recognizable":true,"default_storage":"fridge"},
+  {"name":"papaya","display_name":"Papaya","category":"fruit","fridge_days":7,"room_days":4,"recognizable":true,"default_storage":"fridge"},
+  {"name":"pineapple","display_name":"Pineapple","category":"fruit","fridge_days":6,"room_days":2,"recognizable":true,"default_storage":"fridge"},
+  {"name":"tomato","display_name":"Tomato","category":"fruit","fridge_days":6,"room_days":3,"recognizable":true,"default_storage":"room"},
+  {"name":"milk","display_name":"Milk","category":"dairy","fridge_days":7,"room_days":0,"recognizable":false,"default_storage":"fridge"},
+  {"name":"lemon","display_name":"Lemon","category":"fruit","fridge_days":11,"room_days":5,"recognizable":true,"default_storage":"fridge"},
+  {"name":"chicken","display_name":"Chicken","category":"meat","fridge_days":2,"room_days":0,"recognizable":false,"default_storage":"fridge"},
+  {"name":"pork","display_name":"Pork","category":"meat","fridge_days":4,"room_days":0,"recognizable":false,"default_storage":"fridge"},
+  {"name":"beef","display_name":"Beef","category":"meat","fridge_days":4,"room_days":0,"recognizable":false,"default_storage":"fridge"},
+  {"name":"tofu","display_name":"Tofu","category":"protein","fridge_days":7,"room_days":0,"recognizable":false,"default_storage":"fridge"},
+  {"name":"yogurt","display_name":"Yogurt","category":"dairy","fridge_days":11,"room_days":0,"recognizable":false,"default_storage":"fridge"},
+  {"name":"bread","display_name":"Bread","category":"bakery","fridge_days":18,"room_days":16,"recognizable":false,"default_storage":"room"},
+  {"name":"pickles","display_name":"Pickles","category":"condiment","fridge_days":60,"room_days":365,"recognizable":false,"default_storage":"room"},
+  {"name":"butter","display_name":"Butter","category":"dairy","fridge_days":45,"room_days":1,"recognizable":false,"default_storage":"fridge"}
+]
