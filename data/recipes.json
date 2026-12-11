@@ -1,0 +1,942 @@
+[
+  {
+    "recipe_id": "r001",
+    "name": "Banana Milk Smoothie",
+    "ingredients": [
+      "banana",
+      "milk"
+    ],
+    "staples": [
+      "water"
+    ],
+    "minutes": 5,
+    "steps": [
+      "Peel and slice the banana.",
+      "Blend the banana and milk until smooth.",
+      "Add a little water if needed and serve."
+    ]
+  },
+  {
+    "recipe_id": "r002",
+    "name": "Banana Yogurt Bowl",
+    "ingredients": [
+      "banana",
+      "yogurt"
+    ],
+    "staples": [],
+    "minutes": 5,
+    "steps": [
+      "Peel and slice the banana.",
+      "Spoon yogurt into a bowl.",
+      "Top with banana slices and serve."
+    ]
+  },
+  {
+    "recipe_id": "r003",
+    "name": "Butter Banana Toast",
+    "ingredients": [
+      "banana",
+      "bread",
+      "butter"
+    ],
+    "staples": [],
+    "minutes": 10,
+    "steps": [
+      "Toast the bread until golden.",
+      "Spread butter over the warm toast.",
+      "Top with sliced banana and serve."
+    ]
+  },
+  {
+    "recipe_id": "r004",
+    "name": "Banana Papaya Smoothie",
+    "ingredients": [
+      "banana",
+      "papaya",
+      "milk"
+    ],
+    "staples": [],
+    "minutes": 5,
+    "steps": [
+      "Peel the banana and papaya and remove the papaya seeds.",
+      "Cut both fruits into pieces.",
+      "Blend with milk until smooth."
+    ]
+  },
+  {
+    "recipe_id": "r005",
+    "name": "Garlic Bitter Melon",
+    "ingredients": [
+      "bittermelon"
+    ],
+    "staples": [
+      "garlic",
+      "oil",
+      "salt",
+      "water"
+    ],
+    "minutes": 15,
+    "steps": [
+      "Halve the bitter melon and scoop out the seeds.",
+      "Slice it thinly and rinse the slices.",
+      "Warm oil in a pan and fry chopped garlic until fragrant.",
+      "Add the bitter melon and a splash of water; cook until tender.",
+      "Season with salt and serve."
+    ]
+  },
+  {
+    "recipe_id": "r006",
+    "name": "Bitter Melon with Tofu",
+    "ingredients": [
+      "bittermelon",
+      "tofu"
+    ],
+    "staples": [
+      "oil",
+      "garlic",
+      "soy_sauce",
+      "water"
+    ],
+    "minutes": 20,
+    "steps": [
+      "Remove the bitter melon seeds and cut into thin slices.",
+      "Drain the tofu and cut into cubes.",
+      "Brown tofu in a little oil and set aside.",
+      "Cook bitter melon with garlic and a splash of water until tender.",
+      "Return tofu to the pan and toss with soy sauce."
+    ]
+  },
+  {
+    "recipe_id": "r007",
+    "name": "Bitter Melon and Pork Stir-Fry",
+    "ingredients": [
+      "bittermelon",
+      "pork"
+    ],
+    "staples": [
+      "oil",
+      "garlic",
+      "soy_sauce",
+      "water"
+    ],
+    "minutes": 25,
+    "steps": [
+      "Halve the bitter melon, remove the seeds and cut into thin slices.",
+      "Slice the pork separately.",
+      "Heat oil and brown the pork with garlic until cooked through.",
+      "Add bitter melon and a splash of water; cook until tender.",
+      "Season with soy sauce and serve."
+    ]
+  },
+  {
+    "recipe_id": "r008",
+    "name": "Bitter Melon Tomato Soup",
+    "ingredients": [
+      "bittermelon",
+      "tomato"
+    ],
+    "staples": [
+      "water",
+      "salt",
+      "ginger"
+    ],
+    "minutes": 25,
+    "steps": [
+      "Remove bitter melon seeds and slice it; chop the tomato.",
+      "Bring water and sliced ginger to a boil.",
+      "Add the vegetables and simmer until tender; season with salt."
+    ]
+  },
+  {
+    "recipe_id": "r009",
+    "name": "Cucumber Vinegar Salad",
+    "ingredients": [
+      "cucumber"
+    ],
+    "staples": [
+      "vinegar",
+      "salt",
+      "sugar"
+    ],
+    "minutes": 10,
+    "steps": [
+      "Wash the cucumber and slice it thinly.",
+      "Mix vinegar, salt and sugar in a serving bowl.",
+      "Add cucumber and toss well.",
+      "Chill briefly before serving."
+    ]
+  },
+  {
+    "recipe_id": "r010",
+    "name": "Tomato Cucumber Salad",
+    "ingredients": [
+      "tomato",
+      "cucumber"
+    ],
+    "staples": [
+      "oil",
+      "vinegar",
+      "salt",
+      "pepper"
+    ],
+    "minutes": 10,
+    "steps": [
+      "Wash the cucumber and tomatoes.",
+      "Slice the cucumber and cut tomatoes into wedges.",
+      "Whisk oil, vinegar, salt and pepper in a bowl.",
+      "Mix in the vegetables and refrigerate briefly before serving."
+    ]
+  },
+  {
+    "recipe_id": "r011",
+    "name": "Cucumber Yogurt Dip",
+    "ingredients": [
+      "cucumber",
+      "yogurt"
+    ],
+    "staples": [
+      "garlic",
+      "salt"
+    ],
+    "minutes": 10,
+    "steps": [
+      "Wash and grate the cucumber.",
+      "Press out the extra liquid.",
+      "Finely chop garlic and mix it with yogurt and salt.",
+      "Stir in the cucumber and serve chilled."
+    ]
+  },
+  {
+    "recipe_id": "r012",
+    "name": "Chicken Cucumber Stir-Fry",
+    "ingredients": [
+      "chicken",
+      "cucumber"
+    ],
+    "staples": [
+      "oil",
+      "garlic",
+      "soy_sauce"
+    ],
+    "minutes": 20,
+    "steps": [
+      "Slice the chicken and cucumber on separate boards.",
+      "Heat oil in a pan and fry chopped garlic.",
+      "Add chicken and cook through.",
+      "Add cucumber and soy sauce, toss briefly and serve."
+    ]
+  },
+  {
+    "recipe_id": "r013",
+    "name": "Garlic Eggplant",
+    "ingredients": [
+      "eggplant"
+    ],
+    "staples": [
+      "oil",
+      "garlic",
+      "soy_sauce",
+      "water"
+    ],
+    "minutes": 20,
+    "steps": [
+      "Cut the eggplant into small batons and chop the garlic.",
+      "Heat oil in a pan and brown the eggplant in batches.",
+      "Fry the garlic briefly in the remaining oil.",
+      "Return eggplant to the pan and stir in soy sauce and water.",
+      "Cover and cook until tender."
+    ]
+  },
+  {
+    "recipe_id": "r014",
+    "name": "Eggplant Tomato Stew",
+    "ingredients": [
+      "eggplant",
+      "tomato"
+    ],
+    "staples": [
+      "oil",
+      "garlic",
+      "salt",
+      "water"
+    ],
+    "minutes": 30,
+    "steps": [
+      "Wash and chop eggplant and tomatoes.",
+      "Heat oil and fry chopped garlic.",
+      "Add eggplant and cook until lightly browned.",
+      "Add tomato and water; simmer until tender, then season with salt."
+    ]
+  },
+  {
+    "recipe_id": "r015",
+    "name": "Eggplant Tofu Stir-Fry",
+    "ingredients": [
+      "eggplant",
+      "tofu"
+    ],
+    "staples": [
+      "oil",
+      "garlic",
+      "soy_sauce",
+      "water"
+    ],
+    "minutes": 25,
+    "steps": [
+      "Drain and cube tofu, then slice the eggplant.",
+      "Pan-fry tofu in oil until golden and set aside.",
+      "Fry garlic and eggplant, adding water as needed.",
+      "Cover and cook until the eggplant is soft.",
+      "Return tofu and season with soy sauce."
+    ]
+  },
+  {
+    "recipe_id": "r016",
+    "name": "Eggplant with Ground Beef",
+    "ingredients": [
+      "eggplant",
+      "beef"
+    ],
+    "staples": [
+      "oil",
+      "garlic",
+      "soy_sauce",
+      "water"
+    ],
+    "minutes": 25,
+    "steps": [
+      "Cut eggplant into small cubes and finely chop beef.",
+      "Warm oil and cook chopped garlic.",
+      "Add beef and cook through.",
+      "Add eggplant, soy sauce and water; simmer until soft."
+    ]
+  },
+  {
+    "recipe_id": "r017",
+    "name": "Orange Yogurt Parfait",
+    "ingredients": [
+      "orange",
+      "yogurt"
+    ],
+    "staples": [],
+    "minutes": 10,
+    "steps": [
+      "Peel the orange and separate the segments.",
+      "Remove any seeds and cut segments into pieces.",
+      "Layer orange pieces and yogurt in a glass."
+    ]
+  },
+  {
+    "recipe_id": "r018",
+    "name": "Orange Papaya Fruit Salad",
+    "ingredients": [
+      "orange",
+      "papaya"
+    ],
+    "staples": [],
+    "minutes": 10,
+    "steps": [
+      "Peel the orange and papaya; remove seeds.",
+      "Cut the fruit into bite-sized pieces.",
+      "Toss gently and serve chilled."
+    ]
+  },
+  {
+    "recipe_id": "r019",
+    "name": "Orange Pineapple Juice",
+    "ingredients": [
+      "orange",
+      "pineapple"
+    ],
+    "staples": [
+      "water"
+    ],
+    "minutes": 10,
+    "steps": [
+      "Peel the orange and pineapple and remove the pineapple core.",
+      "Cut the fruit into small pieces.",
+      "Blend with a little water and serve."
+    ]
+  },
+  {
+    "recipe_id": "r020",
+    "name": "Orange Glazed Chicken",
+    "ingredients": [
+      "orange",
+      "chicken"
+    ],
+    "staples": [
+      "oil",
+      "garlic",
+      "soy_sauce",
+      "sugar"
+    ],
+    "minutes": 30,
+    "steps": [
+      "Juice the orange and mix it with soy sauce and sugar.",
+      "Cut chicken into small pieces and chop the garlic.",
+      "Heat oil and fry chicken with garlic until cooked through.",
+      "Add the orange mixture and let it bubble gently.",
+      "Cook until the sauce coats the chicken."
+    ]
+  },
+  {
+    "recipe_id": "r021",
+    "name": "Papaya Yogurt Bowl",
+    "ingredients": [
+      "papaya",
+      "yogurt"
+    ],
+    "staples": [],
+    "minutes": 5,
+    "steps": [
+      "Peel the papaya and remove the seeds.",
+      "Cut the flesh into cubes.",
+      "Serve over yogurt."
+    ]
+  },
+  {
+    "recipe_id": "r022",
+    "name": "Papaya Milk Smoothie",
+    "ingredients": [
+      "papaya",
+      "milk"
+    ],
+    "staples": [],
+    "minutes": 5,
+    "steps": [
+      "Peel the papaya and remove the seeds.",
+      "Cut ripe papaya into small cubes.",
+      "Blend with milk until smooth and serve immediately."
+    ]
+  },
+  {
+    "recipe_id": "r023",
+    "name": "Papaya Pineapple Salad",
+    "ingredients": [
+      "papaya",
+      "pineapple",
+      "lemon"
+    ],
+    "staples": [],
+    "minutes": 10,
+    "steps": [
+      "Peel and deseed the papaya; peel and core the pineapple.",
+      "Cut the fruit into bite-sized pieces.",
+      "Squeeze lemon over the fruit and toss gently."
+    ]
+  },
+  {
+    "recipe_id": "r024",
+    "name": "Pineapple Chicken Stir-Fry",
+    "ingredients": [
+      "pineapple",
+      "chicken"
+    ],
+    "staples": [
+      "oil",
+      "garlic",
+      "soy_sauce"
+    ],
+    "minutes": 25,
+    "steps": [
+      "Peel and core the pineapple, then cut it into chunks.",
+      "Slice chicken separately and chop garlic.",
+      "Heat oil and cook chicken with garlic until fully cooked.",
+      "Add pineapple and soy sauce, then stir-fry briefly."
+    ]
+  },
+  {
+    "recipe_id": "r025",
+    "name": "Pineapple Pork Stir-Fry",
+    "ingredients": [
+      "pineapple",
+      "pork"
+    ],
+    "staples": [
+      "oil",
+      "garlic",
+      "soy_sauce"
+    ],
+    "minutes": 25,
+    "steps": [
+      "Peel and core pineapple; cut into chunks.",
+      "Cut pork on a separate board.",
+      "Fry pork with garlic in oil until fully cooked.",
+      "Add pineapple and soy sauce; stir-fry until hot."
+    ]
+  },
+  {
+    "recipe_id": "r026",
+    "name": "Grilled Pineapple Toast",
+    "ingredients": [
+      "pineapple",
+      "bread",
+      "butter"
+    ],
+    "staples": [],
+    "minutes": 15,
+    "steps": [
+      "Peel and core the pineapple and slice it thinly.",
+      "Pan-fry pineapple in butter until lightly golden.",
+      "Toast bread and top with the warm pineapple."
+    ]
+  },
+  {
+    "recipe_id": "r027",
+    "name": "Tomato Tofu Soup",
+    "ingredients": [
+      "tomato",
+      "tofu"
+    ],
+    "staples": [
+      "water",
+      "salt",
+      "pepper",
+      "ginger"
+    ],
+    "minutes": 20,
+    "steps": [
+      "Wash and chop tomatoes.",
+      "Cube tofu and slice ginger.",
+      "Simmer tomatoes and ginger in water until soft.",
+      "Add tofu and heat through; season with salt and pepper."
+    ]
+  },
+  {
+    "recipe_id": "r028",
+    "name": "Tomato Chicken Stew",
+    "ingredients": [
+      "tomato",
+      "chicken"
+    ],
+    "staples": [
+      "oil",
+      "garlic",
+      "salt",
+      "water"
+    ],
+    "minutes": 30,
+    "steps": [
+      "Chop tomatoes and garlic.",
+      "Cut chicken into pieces on a separate board.",
+      "Heat oil and brown chicken with garlic.",
+      "Add tomatoes and water, then simmer until chicken is fully cooked.",
+      "Season with salt and serve."
+    ]
+  },
+  {
+    "recipe_id": "r029",
+    "name": "Cucumber Pickle Sandwich",
+    "ingredients": [
+      "cucumber",
+      "pickles",
+      "bread",
+      "butter"
+    ],
+    "staples": [
+      "pepper"
+    ],
+    "minutes": 10,
+    "steps": [
+      "Wash and slice cucumber; drain and slice pickles.",
+      "Spread butter on the bread.",
+      "Layer cucumber and pickles, season with pepper and close the sandwich."
+    ]
+  },
+  {
+    "recipe_id": "r030",
+    "name": "Beef Tomato Stir-Fry",
+    "ingredients": [
+      "beef",
+      "tomato"
+    ],
+    "staples": [
+      "oil",
+      "garlic",
+      "soy_sauce"
+    ],
+    "minutes": 20,
+    "steps": [
+      "Slice beef thinly and chop tomatoes separately.",
+      "Heat oil and fry chopped garlic.",
+      "Add beef and cook through.",
+      "Add tomatoes and soy sauce; cook until the tomatoes soften."
+    ]
+  },
+  {
+    "recipe_id": "r031",
+    "name": "Banana Yogurt Smoothie",
+    "ingredients": [
+      "banana",
+      "yogurt",
+      "milk"
+    ],
+    "staples": [],
+    "minutes": 5,
+    "steps": [
+      "Peel and slice the banana.",
+      "Add banana, yogurt and milk to a blender.",
+      "Blend until smooth and pour into a glass."
+    ]
+  },
+  {
+    "recipe_id": "r032",
+    "name": "Caramelized Banana",
+    "ingredients": [
+      "banana",
+      "butter"
+    ],
+    "staples": [
+      "sugar"
+    ],
+    "minutes": 10,
+    "steps": [
+      "Peel and slice the banana lengthwise.",
+      "Melt butter in a pan and add a little sugar.",
+      "Cook banana slices gently until golden on both sides."
+    ]
+  },
+  {
+    "recipe_id": "r033",
+    "name": "Bitter Melon and Beef",
+    "ingredients": [
+      "bittermelon",
+      "beef"
+    ],
+    "staples": [
+      "garlic",
+      "oil",
+      "soy_sauce",
+      "water"
+    ],
+    "minutes": 25,
+    "steps": [
+      "Halve the bitter melon, remove seeds and slice thinly.",
+      "Slice beef separately and chop garlic.",
+      "Fry beef with garlic in oil until cooked through.",
+      "Add bitter melon, soy sauce and water; cook until tender."
+    ]
+  },
+  {
+    "recipe_id": "r034",
+    "name": "Ginger Bitter Melon Soup",
+    "ingredients": [
+      "bittermelon",
+      "tofu"
+    ],
+    "staples": [
+      "ginger",
+      "salt",
+      "water",
+      "pepper"
+    ],
+    "minutes": 20,
+    "steps": [
+      "Remove bitter melon seeds and slice the flesh.",
+      "Slice ginger and cube the tofu.",
+      "Simmer bitter melon and ginger in water until tender.",
+      "Add tofu and heat through; season with salt and pepper."
+    ]
+  },
+  {
+    "recipe_id": "r035",
+    "name": "Lemon Cucumber Salad",
+    "ingredients": [
+      "cucumber",
+      "lemon"
+    ],
+    "staples": [
+      "salt",
+      "oil",
+      "pepper"
+    ],
+    "minutes": 10,
+    "steps": [
+      "Wash and slice the cucumber.",
+      "Squeeze lemon juice into a bowl and mix with oil, salt and pepper.",
+      "Toss cucumber with the dressing."
+    ]
+  },
+  {
+    "recipe_id": "r036",
+    "name": "Cucumber Tomato Yogurt Salad",
+    "ingredients": [
+      "cucumber",
+      "tomato",
+      "yogurt"
+    ],
+    "staples": [
+      "salt",
+      "pepper"
+    ],
+    "minutes": 10,
+    "steps": [
+      "Wash and dice cucumber and tomato.",
+      "Mix yogurt with salt and pepper.",
+      "Fold the vegetables into the yogurt and serve."
+    ]
+  },
+  {
+    "recipe_id": "r037",
+    "name": "Pan-Seared Eggplant",
+    "ingredients": [
+      "eggplant"
+    ],
+    "staples": [
+      "oil",
+      "salt",
+      "pepper",
+      "garlic"
+    ],
+    "minutes": 20,
+    "steps": [
+      "Wash eggplant and slice it into rounds.",
+      "Brush each round with oil and season with salt and pepper.",
+      "Heat a pan and cook the eggplant with garlic on one side.",
+      "Turn and cook until both sides are golden and the center is soft."
+    ]
+  },
+  {
+    "recipe_id": "r038",
+    "name": "Chicken Tomato Soup",
+    "ingredients": [
+      "chicken",
+      "tomato"
+    ],
+    "staples": [
+      "ginger",
+      "water",
+      "salt",
+      "pepper"
+    ],
+    "minutes": 30,
+    "steps": [
+      "Chop tomatoes and slice ginger.",
+      "Cut chicken separately into small pieces.",
+      "Bring water and ginger to a boil and add chicken.",
+      "Add tomatoes and simmer until chicken is fully cooked.",
+      "Season with salt and pepper."
+    ]
+  },
+  {
+    "recipe_id": "r039",
+    "name": "Lemon Chicken",
+    "ingredients": [
+      "chicken",
+      "lemon"
+    ],
+    "staples": [
+      "oil",
+      "garlic",
+      "salt",
+      "pepper"
+    ],
+    "minutes": 25,
+    "steps": [
+      "Squeeze lemon juice into a bowl.",
+      "Mix juice with chopped garlic, salt and pepper.",
+      "Coat chicken pieces in the mixture.",
+      "Pan-fry in oil, turning as needed, until fully cooked."
+    ]
+  },
+  {
+    "recipe_id": "r040",
+    "name": "Pork Tomato Stir-Fry",
+    "ingredients": [
+      "pork",
+      "tomato"
+    ],
+    "staples": [
+      "oil",
+      "garlic",
+      "soy_sauce"
+    ],
+    "minutes": 20,
+    "steps": [
+      "Thinly slice pork and chop tomatoes separately.",
+      "Fry pork with garlic in oil until cooked through.",
+      "Add tomato and soy sauce; cook until tomatoes soften."
+    ]
+  },
+  {
+    "recipe_id": "r041",
+    "name": "Pork and Eggplant Stew",
+    "ingredients": [
+      "pork",
+      "eggplant"
+    ],
+    "staples": [
+      "oil",
+      "ginger",
+      "soy_sauce",
+      "water"
+    ],
+    "minutes": 30,
+    "steps": [
+      "Cut eggplant into chunks and slice ginger.",
+      "Cut pork into pieces separately.",
+      "Brown pork with ginger in oil.",
+      "Add eggplant, soy sauce and water.",
+      "Cover and simmer until pork is fully cooked and eggplant is tender."
+    ]
+  },
+  {
+    "recipe_id": "r042",
+    "name": "Beef and Cucumber Stir-Fry",
+    "ingredients": [
+      "beef",
+      "cucumber"
+    ],
+    "staples": [
+      "oil",
+      "garlic",
+      "soy_sauce"
+    ],
+    "minutes": 20,
+    "steps": [
+      "Slice beef and cucumber separately.",
+      "Cook beef with garlic in oil until cooked through.",
+      "Add cucumber and soy sauce, toss briefly and serve."
+    ]
+  },
+  {
+    "recipe_id": "r043",
+    "name": "Pineapple Beef Stir-Fry",
+    "ingredients": [
+      "pineapple",
+      "beef"
+    ],
+    "staples": [
+      "oil",
+      "garlic",
+      "soy_sauce"
+    ],
+    "minutes": 25,
+    "steps": [
+      "Peel and core pineapple, then cut it into chunks.",
+      "Slice beef separately and chop garlic.",
+      "Cook beef with garlic in oil until cooked through.",
+      "Add pineapple and soy sauce and cook briefly."
+    ]
+  },
+  {
+    "recipe_id": "r044",
+    "name": "Tomato Tofu Stir-Fry",
+    "ingredients": [
+      "tomato",
+      "tofu"
+    ],
+    "staples": [
+      "oil",
+      "garlic",
+      "soy_sauce"
+    ],
+    "minutes": 20,
+    "steps": [
+      "Drain and cube the tofu; chop the tomatoes.",
+      "Pan-fry the tofu until lightly golden and remove from the pan.",
+      "Cook garlic and tomatoes in oil until the tomatoes release their juices.",
+      "Return tofu and season with soy sauce.",
+      "Simmer gently until the tofu is hot and coated in sauce."
+    ]
+  },
+  {
+    "recipe_id": "r045",
+    "name": "Orange Lemon Cooler",
+    "ingredients": [
+      "orange",
+      "lemon"
+    ],
+    "staples": [
+      "water",
+      "sugar"
+    ],
+    "minutes": 10,
+    "steps": [
+      "Squeeze juice from the orange and lemon.",
+      "Mix the juice with cold water.",
+      "Add a little sugar if desired and stir."
+    ]
+  },
+  {
+    "recipe_id": "r046",
+    "name": "Pineapple Yogurt Bowl",
+    "ingredients": [
+      "pineapple",
+      "yogurt"
+    ],
+    "staples": [],
+    "minutes": 10,
+    "steps": [
+      "Peel and core the pineapple.",
+      "Cut pineapple into small pieces.",
+      "Spoon yogurt into a bowl and top with pineapple."
+    ]
+  },
+  {
+    "recipe_id": "r047",
+    "name": "Banana Pineapple Smoothie",
+    "ingredients": [
+      "banana",
+      "pineapple"
+    ],
+    "staples": [
+      "water"
+    ],
+    "minutes": 10,
+    "steps": [
+      "Peel the banana.",
+      "Remove the pineapple peel and core, then chop its flesh.",
+      "Blend both fruits with cold water until smooth.",
+      "Pour into a glass and serve immediately."
+    ]
+  },
+  {
+    "recipe_id": "r048",
+    "name": "Papaya Banana Yogurt Bowl",
+    "ingredients": [
+      "papaya",
+      "banana",
+      "yogurt"
+    ],
+    "staples": [],
+    "minutes": 10,
+    "steps": [
+      "Peel and deseed papaya and peel banana.",
+      "Dice the papaya and slice the banana.",
+      "Add both fruits to a bowl of yogurt."
+    ]
+  },
+  {
+    "recipe_id": "r049",
+    "name": "Papaya Lemon Fruit Cup",
+    "ingredients": [
+      "papaya",
+      "lemon"
+    ],
+    "staples": [],
+    "minutes": 10,
+    "steps": [
+      "Peel and deseed the papaya.",
+      "Cut the papaya into small cubes.",
+      "Squeeze lemon juice over the cubes and toss."
+    ]
+  },
+  {
+    "recipe_id": "r050",
+    "name": "Pineapple Orange Papaya Salad",
+    "ingredients": [
+      "pineapple",
+      "orange",
+      "papaya"
+    ],
+    "staples": [],
+    "minutes": 15,
+    "steps": [
+      "Peel and core pineapple; peel and deseed papaya.",
+      "Peel the orange and remove seeds.",
+      "Dice all three fruits and toss together."
+    ]
+  }
+]
