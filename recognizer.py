@@ -1,5 +1,5 @@
 """Load the trained two-output model and predict food type and freshness."""
-# 参考: https://www.tensorflow.org/tutorials/images/transfer_learning （模型保存与加载）
+# Refer: https://www.tensorflow.org/tutorials/images/transfer_learning （模型保存与加载）
 
 import json
 import os
@@ -15,24 +15,27 @@ _labels = None
 
 
 def load_model(model_path, labels_path):
-    """Load the model and label names; on failure leave the model unavailable."""
+    #Load the model and label names; on failure leave the model unavailable.
     global _model, _labels
     try:
         _model = tf.keras.models.load_model(model_path)
         with open(labels_path, encoding="utf-8") as f:
             _labels = json.load(f)
+        return True
     except Exception as e:
-        print("模型加载失败:", e)
+        print("Model Load Failed:", e)
         _model = None
+        _labels=None
+        return False
 
 
 def is_available():
-    """Return True if the model has been loaded successfully."""
+    #Return True if the model has been loaded successfully.
     return _model is not None
 
 
 def predict(image_path):
-    """Predict an image; return {"food", "food_conf", "fresh_probs"}."""
+    #Predict an image; return {"food", "food_conf", "fresh_probs"}.
     img = Image.open(image_path).convert("RGB").resize(IMAGE_SIZE)
     # no /255 here: preprocess_input is already inside the model
     arr = np.expand_dims(np.array(img, dtype="float32"), axis=0)
