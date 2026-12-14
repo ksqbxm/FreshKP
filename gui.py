@@ -15,7 +15,6 @@ import recipe_engine
 import recipe_tab
 import stats_tab
 
-
 class FridgeApp(tk.Tk):
 
     def __init__(self):
@@ -36,19 +35,19 @@ class FridgeApp(tk.Tk):
             return
 
         self.model_available = self.load_ai_model()  #LOAD AI Model
-        self.load_recipes()   #LOAD Recipes and check
+        self.recipes= self.load_recipes()   #LOAD Recipes and check
 
         self.create_notebook()
 
-#Create four tab
+        #Create four tab
         self.build_add_tab()
         self.build_fridge_tab()
         self.build_recipe_tab()
         self.build_stats_tab()
-#Refresh tab        
+
         self.save_and_refresh()
 
-# INITIALIZATION (load data)
+# INITIALIZATION (load data from files, create folders, load AI model, load recipes)
     def create_folders(self):
 
         os.makedirs(config.IMAGES_DIR, exist_ok=True)
@@ -76,22 +75,22 @@ class FridgeApp(tk.Tk):
     def load_recipes(self):
 
         self.recipes = recipe_engine.load_recipes(config.RECIPES_PATH)
-        print(f"Loaded {len(self.recipes)} recipes.")
         unknown = recipe_engine.validate_recipes(self.recipes,self.foods,recipe_engine.STAPLES)
 
-        if unknown:
-            print("Unknown recipe ingredients:")
-            for item in unknown:
-                print(item)
+        return self.recipes, unknown
 
-# DATE AND FOOD FUNCTIONS
+# DATE AND FOOD FUNCTIONS （Display name,save and refresh)
 
     def today(self):
         return freshness.app_today(self.inv.get("sim_offset_days", 0))
 
-    def food_display_names(self):
-        return sorted(entry.get("display_name", name)for name, entry in self.foods.items())
-
+    def manual_food_display_names(self):
+        return sorted(
+            entry.get("display_name", name)
+            for name, entry in self.foods.items()
+            if entry.get("recognizable") is False
+        )
+    
     def name_from_display(self, display):
         for name, entry in self.foods.items():
             if entry.get("display_name", name) == display:
@@ -109,10 +108,10 @@ class FridgeApp(tk.Tk):
         self.refresh_fridge_tab()
         self.refresh_stats_page()
 
-# NOTEBOOK
-    def create_notebook(self):
+# CREATE WINDOW AND TABS
 
-        self.notebook = ttk.Notebook(self)  #Create a new notebook
+    def create_notebook(self):
+        self.notebook = ttk.Notebook(self)
         self.notebook.pack(fill='both',expand=1,padx=10,pady=10)
         self.add_frame = ttk.Frame(self.notebook)
         self.fridge_frame = ttk.Frame(self.notebook)
@@ -124,7 +123,7 @@ class FridgeApp(tk.Tk):
         self.notebook.add(self.recipe_frame,text="Recipe Recommendations")
         self.notebook.add(self.stats_frame,text="Statistics")
 
-# ADD FOOD TAB
+# Tab1: ADD FOOD TAB
 
     def build_add_tab(self):
         main_frame = ttk.Frame(self.add_frame)
@@ -150,19 +149,23 @@ class FridgeApp(tk.Tk):
         ttk.Label(info_frame, text="Food Name:").pack(anchor="w", padx=15, pady=(20, 5))
 
         self.food_var = tk.StringVar()
-        self.food_combo = ttk.Combobox(info_frame,textvariable=self.food_var,values=self.food_display_names(),state="readonly")
+        self.food_combo = ttk.Combobox(info_frame,textvariable=self.food_var,values=self.manual_food_display_names(),state="readonly")
         self.food_combo.pack(fill="x", padx=15, pady=5)
 
         ttk.Label(info_frame, text="Storage Method:").pack(anchor="w", padx=15, pady=(20, 5))
 
+        #Set default storage method to Refrigerator
         self.storage_var = tk.StringVar(value="fridge")
         storage_frame = ttk.Frame(info_frame)
         storage_frame.pack(anchor="w", padx=15, pady=5)
 
         ttk.Radiobutton(storage_frame,text="Refrigerator",variable=self.storage_var,value="fridge").pack(anchor="w", pady=3)
         ttk.Radiobutton(storage_frame,text="Room Temperature",variable=self.storage_var,value="room").pack(anchor="w", pady=3)
+        ttk.Radiobutton(storage_frame,text="Frozen",variable=self.storage_var,value="frozen").pack(anchor="w", pady=3)
 
-        # Buttom page:add and clear
+        self.food_combo.bind("<<ComboboxSelected>>",self.set_default_storage)
+        
+        # Bottom page:add food and clear button
         self.status_label = ttk.Label(self.add_frame,text="Select a photo or add food manually.",foreground="blue")
         self.status_label.pack(pady=5)
 
@@ -171,10 +174,20 @@ class FridgeApp(tk.Tk):
 
         ttk.Button(button_frame,text="Add to Refrigerator",command=self.add_food).pack(side="left", padx=8)
         ttk.Button(button_frame,text="Clear",command=self.clear_add_form).pack(side="left", padx=8)
+    
+    #Set the manual entry side will choose the default storage method according to the food name
+    def set_default_storage(self, event=None):
+        display_name = self.food_var.get()
+        food_name = self.name_from_display(display_name)
 
-#Left side function :Choose and preview photo
+        if food_name:
+            default_storage = self.foods[food_name].get("default_storage", "fridge")
+            if default_storage in ("fridge", "room", "frozen"):
+                self.storage_var.set(default_storage)
+
+#Add food function :Choose and preview photo
+    #Step1: Choose the photo file (open the image and preview it)
     def choose_photo(self):
-
         file_path = filedialog.askopenfilename(
             title="Select Food Image",
             filetypes=[("Image Files", "*.jpg *.jpeg *.png *.bmp"),("All Files", "*.*")]
@@ -199,7 +212,7 @@ class FridgeApp(tk.Tk):
         except Exception as exc:
             messagebox.showerror("Image Error",str(exc))
 
-#Recognize photo
+    #Step2: Recognize the photo
     def recognize_photo(self):
 
         if not self.selected_image_path:
@@ -221,6 +234,7 @@ class FridgeApp(tk.Tk):
             if predicted_name in self.foods:
                 display_name = self.display_from_name(predicted_name)
                 self.food_var.set(display_name)
+                self.set_default_storage()
                 food_entry = self.foods[predicted_name]
                 
             else:
@@ -233,17 +247,19 @@ class FridgeApp(tk.Tk):
                  )
                  
             storage = self.storage_var.get()
-            storage_text = "Refrigerator" if storage == "fridge" else "Room Temperature"
-           
-            days_key = "fridge_days" if storage == "fridge" else "room_days"
-            days = food_entry.get(days_key, "N/A")
+            storage_text = {"fridge": "Refrigerator","room": "Room Temperature","frozen": "Frozen",}.get(storage, storage)    
 
-            if food_entry:
-                days = food_entry.get(days_key)
-                shelf_text = f"{days} days" if days else "unavailable"
-            else:
+            if food_entry is None:
                 shelf_text = "unavailable; food is not in foods.json"
-            
+            else:
+                days_key = "room_days" if storage == "room" else "fridge_days"
+                days = food_entry.get(days_key)
+
+                if days is not None and days > 0:
+                    shelf_text = f"{days} days"
+                else:
+                    shelf_text = "unavailable"   
+
             self.prediction_label.config(
                 text=(
                     f"AI prediction: {display_name}\n"
@@ -252,29 +268,30 @@ class FridgeApp(tk.Tk):
                     f"Semi-fresh: {probs.get('semi', 0):.0%}, "
                     f"Rotten: {probs.get('rotten', 0):.0%}\n"
                     f"Storage: {storage_text}\n"
-                    f"Shelf life: {days} days"
+                    f"Shelf life: {shelf_text}"
                 )
             )            
 
             #Case: When the low confidence occur
             if freshness.needs_confirmation(prediction):
-                messagebox.showwarning("Low Confidence","Please confirm the food name.")
-            self.status_label.config(text="Recognition completed. Check the food name.")
-
+                confirmed=messagebox.askyesno("Low Confidence",f"Use the AI prediction '{display_name}'?")
+                if not confirmed:
+                        self.current_prediction = None
+                        self.food_var.set("")
+                        self.status_label.config(text="Prediction rejected. Please select a food manually.")
+                        return 
+                           
         except Exception as exc:
             self.current_prediction = None
             messagebox.showerror("Recognition Error",str(exc))
 
-#Check the storage method and fresh date
+    # Step3: Check the storage method and fresh date
     def validate_storage(self, food_entry, storage):
 
-        if storage not in ("fridge", "room"):
+        if storage not in ("fridge", "room","frozen"):
             return False
 
-        key = ("fridge_days"
-            if storage == "fridge"
-            else "room_days"
-        )
+        key = "room_days" if storage == "room" else "fridge_days"
         days = food_entry.get(key, 0)
 
         if days is None or days <= 0:
@@ -285,7 +302,8 @@ class FridgeApp(tk.Tk):
             return False
 
         return True
-
+    
+    #Step4: Copy the image to data folder and return the relative path after recognize the photo
     def copy_image_to_datasource(self, source_path):
 
         if not source_path:
@@ -306,9 +324,9 @@ class FridgeApp(tk.Tk):
         relative_path = os.path.join("data","images",filename)
         return relative_path.replace("\\", "/")
 
-    #Add food to inventory (Check display name->check validate storage->check prediction and image path)
+    #Step5: Add food to inventory 
     def add_food(self):
-
+        #Step5.1: Check the display name and food name
         display_name = self.food_var.get().strip()
         food_name = self.name_from_display(display_name)
 
@@ -326,6 +344,7 @@ class FridgeApp(tk.Tk):
             )
             return
 
+        #Step5.2: Check the storage method and fresh date
         food_entry = self.foods[food_name]
         storage = self.storage_var.get()
 
@@ -339,31 +358,27 @@ class FridgeApp(tk.Tk):
         
         try:
             if prediction is not None :
-                source = "manual"
-                image_path = ""
-
-            else:
                 source = "photo"
                 image_path = self.copy_image_to_datasource(self.selected_image_path)
-
-            
+                
+            else:
+                source = "manual"
+                image_path = ""
+                
+                
             fields = freshness.new_freshness_fields(prediction,food_entry,storage,self.today())
 
-            #Add food to inventory records
+        #Step5.3: Add food to inventory records
             record = inventory.make_record(food_name,source,storage,self.today(),image_path,fields)
             inventory.add_item(self.inv,record)
             self.save_and_refresh()
-
-            messagebox.showinfo(
-               "Food Added",
-               f"{display_name} added successfully."
-            )
-
+            
+            messagebox.showinfo("Food Added",f"{display_name} added successfully.")
             self.clear_add_form()
         except Exception as exc:
             messagebox.showerror("Add Food Error",str(exc))
 
-#Refresh and clear all
+#Refresh the program to default state after add food
     def clear_add_form(self):
 
         self.selected_image_path = None
@@ -377,7 +392,7 @@ class FridgeApp(tk.Tk):
         self.prediction_label.config(text="AI prediction: Not started")
         self.status_label.config(text="Select a photo or add food manually.")
 
-# REFRIGERATOR OVERVIEW TAB
+# Tab 2: REFRIGERATOR OVERVIEW TAB
     def build_fridge_tab(self):
 
         date_frame = ttk.LabelFrame(self.fridge_frame,text="Date Simulation")
@@ -389,7 +404,7 @@ class FridgeApp(tk.Tk):
         self.today_warning_label = ttk.Label(self.fridge_frame,text="",foreground="red")
         self.today_warning_label.pack(pady=5)
         
-        #Create add days button
+        #Create add simulate days button
         ttk.Button(date_frame,text="+ 1 Day",command=lambda:self.advance_days(1)).pack(side="left", padx=5)
         ttk.Button(date_frame,text="+ 3 Days",command=lambda:self.advance_days(3)).pack(side="left", padx=5)
         ttk.Button(date_frame,text="Reset Date",command=self.reset_simulation).pack(side="left", padx=5)
@@ -424,7 +439,7 @@ class FridgeApp(tk.Tk):
         ttk.Button(action_frame,text="Eaten",command=lambda: self.remove_selected_food("eaten")).pack(side="left", padx=8)
         ttk.Button(action_frame,text="Wasted",command=lambda: self.remove_selected_food("wasted")).pack(side="left", padx=8)
              
-        ttk.Button(action_frame,text="Rescan Selected Fxood",command=self.rescan_selected_food).pack(side="left", padx=8)
+        ttk.Button(action_frame,text="Rescan Selected Food",command=self.rescan_selected_food).pack(side="left", padx=8)
         ttk.Button(action_frame,text="Refresh",command=self.save_and_refresh).pack(side="left", padx=8)
 
         self.fridge_status_label = ttk.Label(self.fridge_frame,text="")
@@ -442,7 +457,7 @@ class FridgeApp(tk.Tk):
 
         self.tree_item_ids.clear()
 
-        #Start the new table
+        #After refresh ,show new table
         items = inventory.sorted_items(self.inv)
 
         today_count = sum(1 for item in items if item.get("zone") == "today")
@@ -460,11 +475,7 @@ class FridgeApp(tk.Tk):
             display_name = self.display_from_name(food_name)
 
             storage = item.get("storage", "")
-            storage_display = (
-                "Refrigerator"
-                if storage == "fridge"
-                else "Room Temperature"
-            )
+            storage_display = {"fridge": "Refrigerator","room": "Room Temperature","frozen": "Frozen",}.get(storage, storage)
                         
             zone = item.get("zone", "fresh")
             zone_display = config.ZONE_NAMES.get(zone,zone)
@@ -482,7 +493,6 @@ class FridgeApp(tk.Tk):
             except (TypeError, ValueError):
                 score_display = str(score)
 
-            #Shows the new refresh table
             row_id = self.food_tree.insert("","end",values=(display_name,item.get("added_date", ""),storage_display,score_display,remaining_display,zone_display))
 
             self.tree_item_ids[row_id] = item_id
@@ -496,7 +506,7 @@ class FridgeApp(tk.Tk):
         self.date_label.config(text=f"Simulated Date: {self.today().isoformat()}")
         self.fridge_status_label.config(text=f"Total food items: {len(items)}")
 
-    #Find the selected record path and position
+    #Find the selected record path and get the item id
     def get_selected_record(self):
 
         selected = self.food_tree.selection()
@@ -514,14 +524,12 @@ class FridgeApp(tk.Tk):
 
     #Remove the food
     def remove_selected_food(self,reason):
-
         record = self.get_selected_record()
-
         if record is None:
             return
 
+        #Find the remove name and remove it from inventory
         display_name = self.display_from_name(record.get("name", ""))
-        
         success = inventory.remove_item(self.inv,record["id"],reason,self.today())
 
         if success:
@@ -542,7 +550,7 @@ class FridgeApp(tk.Tk):
             messagebox.showwarning("Rescan Unavailable","Manually added food cannot be rescanned.")
             return
         
-        #Rechoose the photo
+        #Step1: Rechoose the photo
         image_path = filedialog.askopenfilename(
             title="Choose a New Food Photo",
             filetypes=[("Image Files", "*.jpg *.jpeg *.png *.bmp")])
@@ -550,37 +558,37 @@ class FridgeApp(tk.Tk):
         if not image_path:
             return
 
-        #Start recognize and predict the photo
+        #Step2: Start recognize and predict the photo
         try:
             prediction = recognizer.predict(image_path)
             original_name = record.get("name")
 
-        #Step1: Check the predict name and original name
+        #Step3: Check the predict name and original name
             if prediction.get("food") != original_name:
                 messagebox.showwarning("Food Does Not Match","The new photo does not match the selected food.")
                 return
 
-        #Step 2: Check the ai confidence
+        #Step4: Check the ai confidence
             if freshness.needs_confirmation(prediction):
                 confirmed = messagebox.askyesno("Low Confidence","AI confidence is low. Continue?")
                 if not confirmed:
                     return
 
-        #Step3: Get the food info
+        #Step5: Get the food info
             food_entry = self.foods.get(original_name)
 
             if food_entry is None:
                 messagebox.showerror("Food Error","Food does not exist in foods.json.")
                 return
 
-        #Step4: Check the inventory &refresh
+        #Step6: Check the inventory &refresh
             if "history" not in record:
                 record["history"] = []
 
             today = self.today()
-            freshness.rescan(record,prediction,food_entry,self.today())
+            freshness.rescan(record,prediction,food_entry,today())
 
-        #Step5:Save the new image and recover the image path
+        #Step7:Save the new image and recover the image path
             record["image_path"] = self.copy_image_to_datasource(image_path)
 
             self.save_and_refresh()
@@ -603,23 +611,18 @@ class FridgeApp(tk.Tk):
         
         messagebox.showinfo("Date Reset","Simulated date has been reset to today.")
 
-    # RECIPE RECOMMENDATION TAB
-
+    # Tab3: RECIPE RECOMMENDATION TAB
     def build_recipe_tab(self):
-
         recipe_tab.build_recipe_tab(self.recipe_frame,self)
 
-    # STATISTICS TAB
+    # Tab4: STATISTICS TAB
 
     def build_stats_tab(self):
-
         stats_tab.build_stats_tab(self.stats_frame,self)
 
     def refresh_stats_page(self):
-
         if not hasattr(self, "stats_canvas"):
             return
-
         stats_tab.refresh_stats_tab(self)
 
 
