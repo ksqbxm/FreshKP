@@ -1,4 +1,3 @@
-
 import os
 
 # Get the root directory of the project
@@ -18,12 +17,12 @@ IMAGES_DIR = os.path.join(BASE_DIR, "data", "images")
 SAMPLE_DIR = os.path.join(BASE_DIR, "sample_images")
 
 # Food zone colors
-ZONE_COLORS = {"fresh": "#c8e6c9","soon": "#fff59d","today": "#ef9a9a","discard": "#e0e0e0"}
+ZONE_COLORS = {"fresh":"#c8e6c9","soon": "#fff59d","today": "#ef9a9a","discard": "#e0e0e0"}
 
 # Food zone names
 ZONE_NAMES = {
     "fresh": "Fresh",
     "soon": "Eat within 3 days",
-    "today": "Expected exprire today",
+    "today": "Expected expire today",
     "discard": "Recommend to throw"
 }

@@ -13,36 +13,40 @@ IMAGE_SIZE = (224, 224)
 _model = None
 _labels = None
 
-
+#Load the model and label names; on failure leave the model unavailable
 def load_model(model_path, labels_path):
-    #Load the model and label names; on failure leave the model unavailable.
     global _model, _labels
+
     try:
         _model = tf.keras.models.load_model(model_path)
+        
         with open(labels_path, encoding="utf-8") as f:
             _labels = json.load(f)
         return True
+    
     except Exception as e:
         print("Model Load Failed:", e)
         _model = None
         _labels=None
         return False
 
-
+#Check if the model has been loaded successfully.
 def is_available():
-    #Return True if the model has been loaded successfully.
     return _model is not None
 
-
+#Predict an image; return {"food", "food_conf", "fresh_probs"}.
 def predict(image_path):
-    #Predict an image; return {"food", "food_conf", "fresh_probs"}.
+    #Step1: Recognize photo
     img = Image.open(image_path).convert("RGB").resize(IMAGE_SIZE)
-    # no /255 here: preprocess_input is already inside the model
+
+    #Step2:Convert the photo to RGB formula and resize
     arr = np.expand_dims(np.array(img, dtype="float32"), axis=0)
     out = _model.predict(arr, verbose=0)
+    
     food_probs = out["food"][0]
     fresh_probs = out["fresh"][0]
     food_id = int(np.argmax(food_probs))
+    
     return {
         "food": _labels["foods"][food_id],
         "food_conf": float(food_probs[food_id]),
@@ -52,7 +56,6 @@ def predict(image_path):
             "rotten": float(fresh_probs[2]),
         },
     }
-
 
 if __name__ == "__main__":
     load_model("model/fridge_model.keras", "model/labels.json")
