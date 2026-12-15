@@ -66,7 +66,8 @@ def recommend(items, recipes, top_k = 3):
         # calculate the score for each recipe based on the ugency of matched ingredients and the penalty for missing ingredients
         score = 0
         for name in matched:
-            score = score + fridge[name][0] - MISSING_PENALTY * len(missing)
+            score = score + fridge[name][0]
+        score = score - MISSING_PENALTY * len(missing)
 
         available = [f"{name} ({fridge[name][1]} day(s) left)" for name in matched]
 
