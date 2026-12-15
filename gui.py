@@ -35,7 +35,7 @@ class FridgeApp(tk.Tk):
             return
 
         self.model_available = self.load_ai_model()  #LOAD AI Model
-        self.recipes= self.load_recipes()   #LOAD Recipes and check
+        self.recipes, self.unknown_recipes = self.load_recipes()   #LOAD Recipes and check
 
         self.create_notebook()
 
