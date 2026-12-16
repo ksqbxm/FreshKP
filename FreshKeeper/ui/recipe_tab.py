@@ -182,11 +182,11 @@ if __name__ == "__main__":
     recipes_path = base/"data"/"recipes.json"
 
     items = [
-        {"name": "tomato", "remaining_days": 1, "zone": "soon"},
+        {"name": "tomato", "remaining_days": 1, "zone": "today"},
         {"name": "cucumber", "remaining_days": 2, "zone": "soon"},
         {"name": "banana", "remaining_days": 0, "zone": "today"},
         {"name": "eggplant", "remaining_days": 3, "zone": "soon"},
-        {"name": "orange", "remaining_days": 1, "zone": "soon"},
+        {"name": "orange", "remaining_days": 1, "zone": "today"},
         {"name": "milk", "remaining_days": 6, "zone": "fresh"},
         {"name": "pineapple", "remaining_days": 0, "zone": "discard"}
     ]
