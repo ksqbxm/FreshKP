@@ -2,7 +2,7 @@ import tkinter as tk
 from tkinter import ttk
 from types import SimpleNamespace
 from pathlib import Path
-import recipe_engine
+from core import recipe_engine
 
 # 1. Build the recipe recommendation tab
 def build_recipe_tab(frame, app):
@@ -178,7 +178,7 @@ def show_meal_plan(app):
 
 # 8. Test the recipe tab using sample inventory data
 if __name__ == "__main__":
-    base = Path(__file__).resolve().parent
+    base = Path(__file__).resolve().parent.parent
     recipes_path = base/"data"/"recipes.json"
 
     items = [

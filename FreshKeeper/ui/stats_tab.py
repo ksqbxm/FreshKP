@@ -1,7 +1,7 @@
 
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
-import inventory
+from core import inventory
 from tkinter import ttk
 import tkinter as tk
 from types import SimpleNamespace

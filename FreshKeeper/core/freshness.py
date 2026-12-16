@@ -32,16 +32,17 @@ def _status(last_score, last_date, rate, today):
     """Return the current score, days left, and zone."""
     days_passed = max(0, (today - last_date).days)
     score = min(1.0, last_score + rate * days_passed)
-    remaining = max(0.0, (DISCARD_THRESHOLD - score) / rate)
+    # Round first so the zone always matches the days shown
+    remaining = round(max(0.0, (DISCARD_THRESHOLD - score) / rate), 1)
     if score >= DISCARD_THRESHOLD or remaining <= 0:
         zone = "discard"
-    elif remaining < 1:
+    elif remaining <= 1:
         zone = "today"
     elif remaining <= SOON_DAYS:
         zone = "soon"
     else:
         zone = "fresh"
-    return round(score, 3), round(remaining, 1), zone
+    return round(score, 3), remaining, zone
 
 
 def needs_confirmation(prediction):
@@ -152,5 +153,12 @@ if __name__ == "__main__":
 
     # Test 10: zero shelf life does not crash
     make(0.05, entry={"name": "x", "fridge_days": 0, "room_days": 0})
+
+    # Test 11: zones change in order as days pass
+    t11, zones = make(0.0), []
+    for days in range(11):
+        refresh_record(t11, tomato, today + timedelta(days=days))
+        zones.append(t11["zone"])
+    assert zones == ["fresh"] * 7 + ["soon"] * 2 + ["today", "discard"], "test 11 failed"
 
     print("all tests passed")

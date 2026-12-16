@@ -8,12 +8,8 @@ from tkinter import ttk, filedialog, messagebox
 from PIL import Image, ImageTk
 
 import config
-import inventory
-import freshness
-import recognizer
-import recipe_engine
-import recipe_tab
-import stats_tab
+from core import inventory, freshness, recognizer, recipe_engine
+from ui import recipe_tab, stats_tab
 
 class FridgeApp(tk.Tk):
 
