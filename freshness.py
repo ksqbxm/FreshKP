@@ -16,7 +16,6 @@ def app_today(offset_days):
 
 
 def spoilage_from_probs(fresh_probs):
-    """Convert {"fresh","semi","rotten"} probabilities to a 0-1 spoilage score."""
     return SEMI_WEIGHT * fresh_probs.get("semi", 0) + fresh_probs.get("rotten", 0)
 
 
