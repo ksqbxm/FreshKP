@@ -30,7 +30,7 @@ class FridgeApp(tk.Tk):
             self.destroy()
             return
 
-        self.model_available = self.load_ai_model()  #LOAD AI Model
+        self.model_available = self.load_model()  #LOAD Model
         self.recipes, self.unknown_recipes = self.load_recipes()   #LOAD Recipes and check
 
         self.create_notebook()
@@ -43,7 +43,7 @@ class FridgeApp(tk.Tk):
 
         self.save_and_refresh()
 
-# INITIALIZATION (load data from files, create folders, load AI model, load recipes)
+# INITIALIZATION (load data from files, create folders, load model, load recipes)
     def create_folders(self):
 
         os.makedirs(config.IMAGES_DIR, exist_ok=True)
@@ -65,7 +65,7 @@ class FridgeApp(tk.Tk):
             messagebox.showerror("Data Loading Error",str(exc))
             return False
 
-    def load_ai_model(self):
+    def load_model(self):
             return recognizer.load_model(config.MODEL_PATH,config.LABELS_PATH)
 
     def load_recipes(self):
@@ -135,7 +135,7 @@ class FridgeApp(tk.Tk):
         ttk.Button(self.photo_frame,text="Choose Food Photo",command=self.choose_photo).pack(pady=5)
         ttk.Button(self.photo_frame,text="Recognize Photo",command=self.recognize_photo).pack(pady=5)
 
-        self.prediction_label = ttk.Label(self.photo_frame,text="AI prediction: Not started",wraplength=300)
+        self.prediction_label = ttk.Label(self.photo_frame,text="Model prediction: Not started",wraplength=300)
         self.prediction_label.pack(padx=15, pady=15)
 
         # Right side:Manually add
@@ -202,7 +202,7 @@ class FridgeApp(tk.Tk):
 
             self.selected_image_path = file_path
             self.current_prediction = None
-            self.prediction_label.config(text="AI prediction: Not started")
+            self.prediction_label.config(text="Auto prediction: Not started")
             self.status_label.config(text="Photo selected. Click Recognize Photo.")
 
         except Exception as exc:
@@ -216,7 +216,7 @@ class FridgeApp(tk.Tk):
             return
 
         if not self.model_available:
-            messagebox.showwarning("AI Unavailable","Please select the food name manually.")
+            messagebox.showwarning("Model Unavailable","Please select the food name manually.")
             return
 
         try:
@@ -258,7 +258,7 @@ class FridgeApp(tk.Tk):
 
             self.prediction_label.config(
                 text=(
-                    f"AI prediction: {display_name}\n"
+                    f"Model prediction: {display_name}\n"
                     f"Confidence: {confidence:.0%}\n"
                     f"Fresh: {probs.get('fresh', 0):.0%}, "
                     f"Semi-fresh: {probs.get('semi', 0):.0%}, "
@@ -270,7 +270,7 @@ class FridgeApp(tk.Tk):
 
             #Case: When the low confidence occur
             if freshness.needs_confirmation(prediction):
-                confirmed=messagebox.askyesno("Low Confidence",f"Use the AI prediction '{display_name}'?")
+                confirmed=messagebox.askyesno("Low Confidence",f"Use the Model prediction '{display_name}'?")
                 if not confirmed:
                         self.current_prediction = None
                         self.food_var.set("")
@@ -385,7 +385,7 @@ class FridgeApp(tk.Tk):
         self.storage_var.set("fridge")
 
         self.image_label.config(image="",text="No image selected")
-        self.prediction_label.config(text="AI prediction: Not started")
+        self.prediction_label.config(text="Model prediction: Not started")
         self.status_label.config(text="Select a photo or add food manually.")
 
 # Tab 2: REFRIGERATOR OVERVIEW TAB
@@ -564,9 +564,9 @@ class FridgeApp(tk.Tk):
                 messagebox.showwarning("Food Does Not Match","The new photo does not match the selected food.")
                 return
 
-        #Step4: Check the ai confidence
+        #Step4: Check the model confidence
             if freshness.needs_confirmation(prediction):
-                confirmed = messagebox.askyesno("Low Confidence","AI confidence is low. Continue?")
+                confirmed = messagebox.askyesno("Low Confidence","Model confidence is low. Continue?")
                 if not confirmed:
                     return
 
