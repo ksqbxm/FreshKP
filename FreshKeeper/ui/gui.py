@@ -157,7 +157,6 @@ class FridgeApp(tk.Tk):
 
         ttk.Radiobutton(storage_frame,text="Refrigerator",variable=self.storage_var,value="fridge").pack(anchor="w", pady=3)
         ttk.Radiobutton(storage_frame,text="Room Temperature",variable=self.storage_var,value="room").pack(anchor="w", pady=3)
-        ttk.Radiobutton(storage_frame,text="Frozen",variable=self.storage_var,value="frozen").pack(anchor="w", pady=3)
 
         self.food_combo.bind("<<ComboboxSelected>>",self.set_default_storage)
         
@@ -178,8 +177,9 @@ class FridgeApp(tk.Tk):
 
         if food_name:
             default_storage = self.foods[food_name].get("default_storage", "fridge")
-            if default_storage in ("fridge", "room", "frozen"):
-                self.storage_var.set(default_storage)
+            if default_storage not in ("fridge", "room"):
+                default_storage = "fridge"
+            self.storage_var.set(default_storage)
 
 #Add food function :Choose and preview photo
     #Step1: Choose the photo file (open the image and preview it)
@@ -243,7 +243,7 @@ class FridgeApp(tk.Tk):
                  )
                  
             storage = self.storage_var.get()
-            storage_text = {"fridge": "Refrigerator","room": "Room Temperature","frozen": "Frozen",}.get(storage, storage)    
+            storage_text = {"fridge": "Refrigerator","room": "Room Temperature"}.get(storage, storage)    
 
             if food_entry is None:
                 shelf_text = "unavailable; food is not in foods.json"
@@ -284,7 +284,7 @@ class FridgeApp(tk.Tk):
     # Step3: Check the storage method and fresh date
     def validate_storage(self, food_entry, storage):
 
-        if storage not in ("fridge", "room","frozen"):
+        if storage not in ("fridge", "room"):
             return False
 
         key = "room_days" if storage == "room" else "fridge_days"
@@ -471,7 +471,7 @@ class FridgeApp(tk.Tk):
             display_name = self.display_from_name(food_name)
 
             storage = item.get("storage", "")
-            storage_display = {"fridge": "Refrigerator","room": "Room Temperature","frozen": "Frozen",}.get(storage, storage)
+            storage_display = {"fridge": "Refrigerator","room": "Room Temperature"}.get(storage, storage)
                         
             zone = item.get("zone", "fresh")
             zone_display = config.ZONE_NAMES.get(zone,zone)
@@ -628,3 +628,4 @@ if __name__ == "__main__":
 
     app = FridgeApp()
     app.mainloop()
+
