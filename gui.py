@@ -586,7 +586,7 @@ class FridgeApp(tk.Tk):
                 record["history"] = []
 
             today = self.today()
-            freshness.rescan(record,prediction,food_entry,today())
+            freshness.rescan(record,prediction,food_entry,today)
 
         #Step7:Save the new image and recover the image path
             record["image_path"] = self.copy_image_to_datasource(image_path)
