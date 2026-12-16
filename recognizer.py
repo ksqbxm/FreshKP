@@ -1,5 +1,4 @@
-"""Load the trained two-output model and predict food type and freshness."""
-# Refer: https://www.tensorflow.org/tutorials/images/transfer_learning （模型保存与加载）
+"""Load the model and predict food type and freshness."""
 
 import json
 import os
@@ -13,8 +12,8 @@ IMAGE_SIZE = (224, 224)
 _model = None
 _labels = None
 
-#Load the model and label names; on failure leave the model unavailable
 def load_model(model_path, labels_path):
+    """Load the model and labels, and return False if it fails."""
     global _model, _labels
 
     try:
@@ -30,16 +29,16 @@ def load_model(model_path, labels_path):
         _labels=None
         return False
 
-#Check if the model has been loaded successfully.
 def is_available():
+    """Check if the model is loaded."""
     return _model is not None
 
-#Predict an image; return {"food", "food_conf", "fresh_probs"}.
 def predict(image_path):
-    #Step1: Recognize photo
+    """Predict the food type and freshness of a photo."""
+    # Open the photo, convert it to RGB, and resize it
     img = Image.open(image_path).convert("RGB").resize(IMAGE_SIZE)
 
-    #Step2:Convert the photo to RGB formula and resize
+    # Add a batch dimension and predict
     arr = np.expand_dims(np.array(img, dtype="float32"), axis=0)
     out = _model.predict(arr, verbose=0)
     
