@@ -18,12 +18,3 @@ checkpoints/
 logs/
 *.log
 
-# IDE and OS files
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-
-# Local tool configuration
-CLAUDE.md
-.claude/
